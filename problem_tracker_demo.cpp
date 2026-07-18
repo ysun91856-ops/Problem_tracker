@@ -51,14 +51,15 @@
             cout << "请输入实现文件路径: ";
             getline(cin, newrecord.implementation);
 
-            cout << "请输入完成状态: ";
-            getline(cin, newrecord.status);
+            newrecord.status = Choose_Status();
 
             newrecord.category = Choose_Category();
 
             newrecord.timestamp = time(nullptr);
 
             records.push_back(newrecord);
+            
+            Save_File(); // 保存新记录到文件
 
             cout << "添加成功！" << endl;
 
@@ -72,6 +73,7 @@
                 {
                     records.erase(records.begin()+i);
                     cout <<"删除成功！" << endl;
+                    Save_File(); // 保存修改后的记录到文件
                     return;
                 }
             }   
@@ -90,14 +92,15 @@
                     cout << "请输入新的实现文件路径: ";
                     getline(cin, records[i].implementation);
 
-                    cout << "请输入新的完成状态: ";
-                    getline(cin, records[i].status);
+                    records[i].status = Choose_Status();
 
                     records[i].category = Choose_Category();
 
                     records[i].timestamp = time(nullptr);
 
                     cout << "修改成功！" << endl;
+
+                    Save_File(); // 保存修改后的记录到文件
                     return;
                 }
             }
@@ -190,14 +193,33 @@
             cout << "总记录数: " << records.size() << endl;
 
             int completedCount = 0;
+            int unfinishedCount = 0;
+            int reviewCount = 0;
+            int errorCount = 0;
+
             for (int i = 0; i < records.size(); i++)
             {
                 if (records[i].status == "完成")
                 {
                     completedCount++;
                 }
+                else if (records[i].status == "未完成")
+                {
+                    unfinishedCount++;
+                }
+                else if (records[i].status == "待复习")
+                {
+                    reviewCount++;
+                }
+                else if (records[i].status == "错误")
+                {
+                    errorCount++;
+                }
             }
             cout << "已完成记录数: " << completedCount << endl;
+            cout << "未完成记录数: " << unfinishedCount << endl;
+            cout << "待复习记录数: " << reviewCount << endl;
+            cout << "错误记录数: " << errorCount << endl;
         }
         
         void Display() 
@@ -216,16 +238,20 @@
         }
 
         string Choose_Category()
-    {
-      cout<<"===== 选择问题分类 =====" << endl;
-        cout<<"0。新建分类"<<endl;
-        for (int i = 0; i < categories.size(); i++)
-            cout << i + 1 << ". " << categories[i] << endl;
-        int choice;
-        cout << "请输入选择: ";
-        cin >> choice;
-        if (choice == 0)
         {
+        
+            cout<<"===== 选择问题分类 =====" << endl;
+            cout<<"0。新建分类"<<endl;
+        
+            for (int i = 0; i < categories.size(); i++)
+            cout << i + 1 << ". " << categories[i] << endl;
+        
+            int choice;       
+            cout << "请输入选择: ";
+            cin >> choice;
+        
+            if (choice == 0)
+            {
             cin.ignore();
             string newCategory;
             cout << "请输入新分类名称: ";
@@ -236,12 +262,10 @@
             cout << "新分类已添加: " << newCategory << endl;
 
             return newCategory;
-       }
+        }
 
         if (choice >= 1 && choice <= categories.size())
-        {
-        return categories[choice - 1];
-        }
+            return categories[choice - 1];
 
         cout << "选择无效，默认归类为 未分类" << endl;
         return "未分类";
@@ -284,6 +308,29 @@
             file.close();
             cout << "分类读取成功！" << endl;
         }
+        
+        string Choose_Status()
+        {
+            cout << "===== 选择完成状态 =====" << endl;
+            cout << "1. 未完成" << endl;
+            cout << "2. 完成" << endl;
+            cout << "3. 待复习"<<endl;
+            cout << "4. 错误" << endl;
+            int choice;
+            cout << "请输入选择: ";
+            cin >> choice;
+            if (choice == 1)
+                return "未完成";
+            else if (choice == 2)
+                return "完成";
+            else if (choice == 3)
+                return "待复习";
+            else if (choice == 4)
+                return "错误";    
+            else
+                return "完成"; 
+        }
+        
 };
 
 
