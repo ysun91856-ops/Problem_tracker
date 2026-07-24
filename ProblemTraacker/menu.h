@@ -20,6 +20,7 @@ inline void Run_Menu(Problem_Tracker& tracker)
         std::cout << "6. 读取文件" << std::endl;
         std::cout << "7. 统计刷题记录" << std::endl;
         std::cout << "8. 显示刷题记录" << std::endl;
+        std::cout << "9. 按分类查找刷题记录" << std::endl;
         std::cout << "0. 退出程序" << std::endl;
         std::cout << "请输入选择: ";
 
@@ -119,7 +120,10 @@ inline void Run_Menu(Problem_Tracker& tracker)
                 std::cout << "显示刷题记录" << std::endl;
                 tracker.Display();
                 break;
-
+            case 9:
+                std::cout << "按分类查找刷题记录" << std::endl;
+                tracker.Category_Search();
+                break;
             case 0:
                 std::cout << "退出程序" << std::endl;
                 return;

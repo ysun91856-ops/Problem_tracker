@@ -28,6 +28,8 @@ public:
     void Statistics();
     void Display();
 
+    void Category_Search();
+    void Name_Search();//用关键词查找
 private:
     std::vector<Problem_Record> records;
     std::vector<std::string> categories;
