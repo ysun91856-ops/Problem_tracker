@@ -1,16 +1,19 @@
-#include <Record_Manage.h>
+#include "Record_Manage.h"
+#include <iostream>
+#include <string>
+
 
 void Problem_Tracker::Category_Search()
 {
     std::cout<<"请输入要查找的问题分类: ";
     std::string category_to_search;
     std::cin.ignore();
-    std::getline(std::cin,category_to_search)
+    std::getline(std::cin,category_to_search);
 
     bool found = false;
     for (const auto& record : records)
     {
-        if (record.category == search_category)
+        if (record.category == category_to_search)
         {
             std::cout << "问题编号: " << record.id << std::endl;
             std::cout << "问题名称: " << record.name << std::endl;
@@ -37,7 +40,7 @@ void Problem_Tracker::Name_Search()
     std::getline(std::cin, keyword);
 
     bool found = false;
-    for (auto i=0; i<records.size(); ++i)
+    for (std::size_t i = 0; i < records.size(); ++i)
     {
         const Problem_Record& record = records[i];
         if (record.name.find(keyword) != std::string::npos)

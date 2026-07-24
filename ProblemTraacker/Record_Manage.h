@@ -2,7 +2,7 @@
 
 #include <string>
 #include <vector>
-
+std::string Format_Time(long timestamp);
 struct Problem_Record
 {
     int id = 0;

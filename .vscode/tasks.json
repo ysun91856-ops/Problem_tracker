@@ -15,6 +15,7 @@
                 "${workspaceFolder}\\ProblemTraacker\\Record_Manage.cpp",
                 "${workspaceFolder}\\ProblemTraacker\\File_Manage.cpp",
                 "${workspaceFolder}\\ProblemTraacker\\Category.cpp",
+                "${workspaceFolder}\\ProblemTraacker\\Search.cpp",
                 "-o",
                 "${workspaceFolder}\\ProblemTraacker\\problem_tracker_demo.exe"
             ],
